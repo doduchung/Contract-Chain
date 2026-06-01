@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Chi tiết hợp đồng{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h4 class="card-title fw-bold">Chi tiết hợp đồng: {{ contract.title }}</h4>
+        <hr>
+        <p><strong>Người nộp:</strong> {{ contract.submitter.username }}</p>
+        <p><strong>Hash tệp:</strong> <span class="hash-text">{{ contract.file_hash }}</span></p>
+        <p><strong>Trạng thái:</strong> 
+            <span class="badge {{ 'bg-success' if contract.approved else 'bg-warning' }}">
+                {{ 'Đã duyệt' if contract.approved else 'Chờ duyệt' }}
+            </span>
+        </p>
+
+        {% if contract.tx_hash_approve %}
+            <p><strong>TX Hash:</strong> 
+                <a href="https://sepolia.etherscan.io/tx/{{ contract.tx_hash_approve }}" target="_blank">
+                    {{ contract.tx_hash_approve[:20] }}...
+                </a>
+            </p>
+        {% endif %}
+
+        <div class="mt-4">
+            <a href="{{ url_for('admin.dashboard') if current_user.role == 'user' else url_for('admin.dashboard') }}" 
+               class="btn btn-secondary">Quay lại</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

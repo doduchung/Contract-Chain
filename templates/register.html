@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Đăng ký tài khoản{% endblock %}
+{% block content %}
+<div class="row justify-content-center" style="margin-top: 3%;">
+  <div class="col-md-5">
+    <div class="card shadow border-0 rounded-3">
+      <div class="card-body p-5">
+        <h3 class="fw-bold text-center mb-4">Đăng Ký</h3>
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Tên đăng nhập (Username)</label>
+            <input type="text" name="username" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Mật khẩu</label>
+            <input type="password" name="password" class="form-control" required>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Vai trò hệ thống (Role)</label>
+            <select name="role" class="form-select">
+              <option value="user">Người nộp hợp đồng (User)</option>
+              <option value="admin">Quản trị viên duyệt (Admin)</option>
+              <option value="viewer">Người xem được cấp quyền (Viewer)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-success w-100 py-2 mb-3">Tạo tài khoản</button>
+          <div class="text-center">
+            <span class="text-muted">Đã có tài khoản?</span> <a href="{{ url_for('auth.login') }}" class="text-decoration-none">Đăng nhập</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

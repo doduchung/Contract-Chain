@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}Bảng điều khiển{% endblock %}
+{% block content %}
+<div class="row">
+  
+  {% if (current_user.role | default('')).strip().lower() == 'user' %}
+  <div class="col-md-4 mb-4">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="fw-bold mb-3 text-primary">Tải lên hợp đồng mới</h5>
+        <form method="POST" action="{{ url_for('contract.upload') }}" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label class="form-label">Tiêu đề hợp đồng</label>
+            <input type="text" name="title" class="form-control" placeholder="Nhập tên hợp đồng..." required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Chọn file hợp đồng (PDF)</label>
+            <input type="file" name="file" class="form-control" accept=".pdf" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Gửi duyệt (On-chain)</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="{% if (current_user.role | default('')).strip().lower() == 'user' %}col-md-8{% else %}col-md-12{% endif %}">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        
+        {% if (current_user.role | default('')).strip().lower() == 'user' %}
+          <h5 class="fw-bold mb-3">Hợp đồng của bạn</h5>
+        {% else %}
+          <h5 class="fw-bold mb-3 text-success">Danh sách hợp đồng hệ thống</h5>
+        {% endif %}
+
+        {% if contracts %}
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>Tiêu đề</th>
+                  <th>Trạng thái</th>
+                  <th>Mã băm file</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for c in contracts %}
+                <tr>
+                  <td><strong>{{ c.title }}</strong></td>
+                  <td>
+                    {% if (c.status | default('')).lower() == 'approved' %}
+                      <span class="badge bg-success">Đã duyệt</span>
+                    {% elif (c.status | default('')).lower() == 'rejected' %}
+                      <span class="badge bg-danger">Bị từ chối</span>
+                    {% elif (c.status | default('')).lower() == 'signed' %}
+                      <span class="badge bg-info text-dark">Đã ký kết</span>
+                    {% else %}
+                      <span class="badge bg-warning text-dark">Chờ duyệt</span>
+                    {% endif %}
+                  </td>
+                  <td><span class="hash-text">{{ c.file_hash[:16] }}...</span></td>
+                  <td>
+                    <a href="{{ url_for('contract.view_contract', contract_id=c.id) }}" class="btn btn-sm btn-outline-secondary">Xem chi tiết</a>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="text-muted text-center my-4">Không có hợp đồng nào để hiển thị.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
