@@ -27,7 +27,7 @@ Infrastructure: Alchemy (Node Provider), Cloudinary (tối ưu tài nguyên tĩn
 Clone repository:
 
 Bash
-git clone https://github.com/Tên_Tài_Khoản_Của_Bạn/Contract-Chain.git
+git clone https://github.com/doduchung/Contract-Chain.git
 cd Contract-Chain
 Cài đặt môi trường ảo và thư viện:
 
